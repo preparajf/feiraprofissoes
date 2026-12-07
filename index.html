@@ -21,6 +21,14 @@ html{color-scheme:dark;scroll-behavior:auto}body{background:radial-gradient(elli
 }
 @media print{.journey{display:none!important}}
 
+
+/* Botao flutuante de tutorial */
+.tutorial-flutuante{position:fixed;right:24px;bottom:24px;bottom:max(24px,env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#c41215;color:#fff;text-decoration:none;font-weight:750;font-size:15px;padding:13px 21px;border:1px solid #e2363a;border-radius:50px;box-shadow:0 6px 24px #0006;transition:background .2s,box-shadow .2s;white-space:nowrap}
+.tutorial-flutuante:visited{color:#fff}
+.tutorial-flutuante:hover{background:#a80e11;color:#fff;box-shadow:0 8px 28px #0008}
+.tutorial-flutuante svg{width:19px;height:19px;flex:none}
+@media(max-width:760px){.tutorial-flutuante{right:16px;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));padding:12px 17px}}
+@media print{.tutorial-flutuante{display:none!important}}
 </style></head><body><header><div class="wrap"><a class="brand" href="#/">Prepara <b>IA</b></a><span class="school">Polo Centro · Juiz de Fora</span><a class="btn no-print" href="#/professor">Guia do professor</a></div></header><main id="app"></main><footer><div class="wrap"><strong>Feira das Profissões · Desafio empreendedor</strong><span>Projeto pedagógico fictício · Shark Tank Brasil como inspiração</span></div></footer>
 <script>
 'use strict';
@@ -104,4 +112,6 @@ function decorateJourney(){
 }
 
 function finish(title){decorateJourney();document.title=title+' | Prepara IA';app.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>location.hash='#/'+b.dataset.route);app.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>window.print());app.querySelector('h1')?.focus({preventScroll:true});window.scrollTo(0,0)}window.addEventListener('hashchange',render);render();
-</script></body></html>
+</script>
+<a class="tutorial-flutuante no-print" href="https://www.youtube.com/watch?v=TjmLf8oe8s8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver tutorial</a>
+</body></html>
